@@ -1,0 +1,16 @@
+{% extends "lab/base.html" %}
+{% block title %}{{ object.nama }}{% endblock %}
+{% block content %}
+<div class="bar"><div><h1>{{ object.nama }}</h1><p class="sub" style="margin:0">{{ object.no_rm }}</p></div>
+<a class="btn" href="{% url 'pemeriksaan_create' %}?pasien={{ object.pk }}">Periksa pasien ini</a></div>
+<div class="card" style="margin-bottom:22px"><dl>
+<dt>Tanggal lahir</dt><dd>{{ object.tanggal_lahir|date:"d F Y" }}</dd>
+<dt>Jenis kelamin</dt><dd>{{ object.get_jenis_kelamin_display }}</dd>
+<dt>Telepon</dt><dd>{{ object.telepon|default:"-" }}</dd>
+<dt>Alamat</dt><dd>{{ object.alamat|default:"-" }}</dd></dl></div>
+<h2 style="font-size:18px">Riwayat pemeriksaan</h2>
+{% if object.pemeriksaan.all %}<div class="wrap"><table><tr><th>Tanggal</th><th>Pemeriksaan</th><th>Hasil</th><th>Status</th></tr>
+{% for p in object.pemeriksaan.all %}<tr><td>{{ p.tanggal|date:"d M Y" }}</td><td><a href="{{ p.get_absolute_url }}">{{ p.jenis.nama }}</a></td>
+<td>{{ p.hasil|default:"-" }} {{ p.jenis.satuan }}</td><td><span class="badge {{ p.status }}">{{ p.get_status_display }}</span></td></tr>{% endfor %}</table></div>
+{% else %}<div class="card empty">Pasien ini belum pernah diperiksa.</div>{% endif %}
+{% endblock %}

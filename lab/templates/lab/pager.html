@@ -1,0 +1,4 @@
+{% if is_paginated %}<div class="pager">
+{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}&q={{ request.GET.q }}&status={{ request.GET.status }}">Sebelumnya</a>{% endif %}
+<span>Halaman {{ page_obj.number }} dari {{ paginator.num_pages }}</span>
+{% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}&q={{ request.GET.q }}&status={{ request.GET.status }}">Berikutnya</a>{% endif %}</div>{% endif %}

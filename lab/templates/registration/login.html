@@ -1,0 +1,14 @@
+{% load static %}<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masuk - LabMedis</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="{% static 'lab/style.css' %}"></head>
+<body class="login"><div class="card">
+<h1>LabMedis</h1><p class="sub">Masuk untuk mengelola data laboratorium.</p>
+<form method="post">{% csrf_token %}
+{% if form.non_field_errors %}<div class="err" style="margin-bottom:12px">Username atau password salah. Periksa lagi lalu coba masuk.</div>{% endif %}
+<div class="field"><label for="id_username">Username</label><input name="username" id="id_username" autofocus required></div>
+<div class="field"><label for="id_password">Password</label><input type="password" name="password" id="id_password" required></div>
+<input type="hidden" name="next" value="{{ next }}">
+<button class="btn" type="submit" style="width:100%">Masuk</button>
+</form></div></body></html>

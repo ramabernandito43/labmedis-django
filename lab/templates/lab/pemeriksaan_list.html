@@ -1,0 +1,16 @@
+{% extends "lab/base.html" %}
+{% block title %}Pemeriksaan - LabMedis{% endblock %}
+{% block content %}
+<div class="bar"><div><h1>Pemeriksaan</h1><p class="sub" style="margin:0">Permintaan dan hasil pemeriksaan laboratorium.</p></div>
+<a class="btn" href="{% url 'pemeriksaan_create' %}">Permintaan baru</a></div>
+<form class="search bar" method="get"><input name="q" value="{{ request.GET.q }}" placeholder="Cari pasien atau pemeriksaan" aria-label="Cari pemeriksaan">
+<select name="status" aria-label="Filter status"><option value="">Semua status</option>
+{% for k,v in status_pilihan %}<option value="{{ k }}" {% if request.GET.status == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+<button class="btn ghost">Terapkan</button></form>
+{% if object_list %}<div class="wrap"><table><tr><th>Tanggal</th><th>Pasien</th><th>Pemeriksaan</th><th>Hasil</th><th>Status</th><th></th></tr>
+{% for p in object_list %}<tr><td>{{ p.tanggal|date:"d M Y" }}</td><td>{{ p.pasien.nama }}</td><td><a href="{{ p.get_absolute_url }}">{{ p.jenis.nama }}</a></td>
+<td>{{ p.hasil|default:"-" }} {% if p.hasil %}{{ p.jenis.satuan }}{% endif %}</td><td><span class="badge {{ p.status }}">{{ p.get_status_display }}</span></td>
+<td class="act"><a href="{% url 'pemeriksaan_update' p.pk %}">Ubah</a><a class="del" href="{% url 'pemeriksaan_delete' p.pk %}">Hapus</a></td></tr>{% endfor %}</table></div>
+{% include "lab/pager.html" %}
+{% else %}<div class="card empty">Belum ada pemeriksaan yang cocok dengan filter ini.</div>{% endif %}
+{% endblock %}

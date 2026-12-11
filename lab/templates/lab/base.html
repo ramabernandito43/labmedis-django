@@ -1,0 +1,20 @@
+{% load static %}<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}LabMedis{% endblock %}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="{% static 'lab/style.css' %}"></head>
+<body><div class="layout">
+<aside class="side">
+  <p class="brand">LabMedis<small>Administrasi laboratorium</small></p>
+  {% url 'dashboard' as u1 %}{% url 'pasien_list' as u2 %}{% url 'pemeriksaan_list' as u3 %}{% url 'jenis_list' as u4 %}
+  <a class="nav {% if request.path == u1 %}on{% endif %}" href="{{ u1 }}">Dashboard</a>
+  <a class="nav {% if u2 in request.path %}on{% endif %}" href="{{ u2 }}">Pasien</a>
+  <a class="nav {% if u3 in request.path %}on{% endif %}" href="{{ u3 }}">Pemeriksaan</a>
+  <a class="nav {% if u4 in request.path %}on{% endif %}" href="{{ u4 }}">Jenis pemeriksaan</a>
+  <div class="user">Masuk sebagai <b>{{ request.user.username }}</b>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Keluar</button></form></div>
+</aside>
+<main>
+{% if messages %}<ul class="msgs">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+{% block content %}{% endblock %}
+</main></div></body></html>

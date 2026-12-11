@@ -1,0 +1,10 @@
+{% extends "lab/base.html" %}
+{% block title %}Jenis pemeriksaan - LabMedis{% endblock %}
+{% block content %}
+<div class="bar"><div><h1>Jenis pemeriksaan</h1><p class="sub" style="margin:0">Daftar layanan, nilai rujukan, dan tarif.</p></div>
+<a class="btn" href="{% url 'jenis_create' %}">Tambah jenis</a></div>
+{% if object_list %}<div class="wrap"><table><tr><th>Nama</th><th>Kategori</th><th>Satuan</th><th>Nilai rujukan</th><th>Harga</th><th></th></tr>
+{% for j in object_list %}<tr><td>{{ j.nama }}</td><td>{{ j.kategori }}</td><td>{{ j.satuan|default:"-" }}</td><td>{{ j.nilai_rujukan|default:"-" }}</td><td>Rp {{ j.harga }}</td>
+<td class="act"><a href="{% url 'jenis_update' j.pk %}">Ubah</a><a class="del" href="{% url 'jenis_delete' j.pk %}">Hapus</a></td></tr>{% endfor %}</table></div>
+{% else %}<div class="card empty">Belum ada jenis pemeriksaan. Tambahkan satu agar bisa membuat permintaan pemeriksaan.</div>{% endif %}
+{% endblock %}

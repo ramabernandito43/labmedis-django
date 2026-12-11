@@ -1,0 +1,13 @@
+{% extends "lab/base.html" %}
+{% block title %}Pasien - LabMedis{% endblock %}
+{% block content %}
+<div class="bar"><div><h1>Pasien</h1><p class="sub" style="margin:0">Data identitas pasien laboratorium.</p></div>
+<a class="btn" href="{% url 'pasien_create' %}">Tambah pasien</a></div>
+<form class="search bar" method="get"><input name="q" value="{{ request.GET.q }}" placeholder="Cari nama atau no. RM" aria-label="Cari pasien"><button class="btn ghost">Cari</button></form>
+{% if object_list %}<div class="wrap"><table><tr><th>No. RM</th><th>Nama</th><th>Tgl lahir</th><th>JK</th><th>Telepon</th><th></th></tr>
+{% for p in object_list %}<tr><td>{{ p.no_rm }}</td><td><a href="{{ p.get_absolute_url }}">{{ p.nama }}</a></td><td>{{ p.tanggal_lahir|date:"d M Y" }}</td>
+<td>{{ p.get_jenis_kelamin_display }}</td><td>{{ p.telepon|default:"-" }}</td>
+<td class="act"><a href="{% url 'pasien_update' p.pk %}">Ubah</a><a class="del" href="{% url 'pasien_delete' p.pk %}">Hapus</a></td></tr>{% endfor %}</table></div>
+{% include "lab/pager.html" %}
+{% else %}<div class="card empty">Belum ada pasien yang cocok. Tambahkan pasien baru atau ubah kata pencarian.</div>{% endif %}
+{% endblock %}

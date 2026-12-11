@@ -1,0 +1,15 @@
+{% extends "lab/base.html" %}
+{% block title %}Hasil pemeriksaan{% endblock %}
+{% block content %}
+<div class="bar"><div><h1>Hasil pemeriksaan</h1><p class="sub" style="margin:0">{{ object.jenis.nama }} - {{ object.pasien.nama }}</p></div>
+<span class="noprint"><button class="btn ghost" onclick="window.print()">Cetak</button> <a class="btn" href="{% url 'pemeriksaan_update' object.pk %}">Ubah</a></span></div>
+<div class="card"><dl>
+<dt>Pasien</dt><dd><a href="{{ object.pasien.get_absolute_url }}">{{ object.pasien.nama }}</a> ({{ object.pasien.no_rm }})</dd>
+<dt>Tanggal</dt><dd>{{ object.tanggal|date:"d F Y" }}</dd>
+<dt>Kategori</dt><dd>{{ object.jenis.kategori }}</dd>
+<dt>Hasil</dt><dd><b>{{ object.hasil|default:"Belum ada hasil" }}</b> {{ object.jenis.satuan }}</dd>
+<dt>Nilai rujukan</dt><dd>{{ object.jenis.nilai_rujukan|default:"-" }}</dd>
+<dt>Status</dt><dd><span class="badge {{ object.status }}">{{ object.get_status_display }}</span></dd>
+<dt>Catatan</dt><dd>{{ object.catatan|default:"-" }}</dd>
+<dt>Petugas</dt><dd>{{ object.petugas.username|default:"-" }}</dd></dl></div>
+{% endblock %}
