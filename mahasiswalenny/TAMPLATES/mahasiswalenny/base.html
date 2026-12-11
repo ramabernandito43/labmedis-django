@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praktikum RPL - Django</title>
+</head>
+<body>
+    <header>
+        <h1>Praktikum RPL - Django</h1>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Praktikum</p>
+    </footer>
+
+    <script src="{% static 'mahasiswalenny/js/main.js' %}"></script>
+</body>
+</html>
